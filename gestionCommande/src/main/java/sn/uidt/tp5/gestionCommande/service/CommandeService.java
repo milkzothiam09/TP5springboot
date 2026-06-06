@@ -14,17 +14,13 @@ import java.util.List;
 @Service
 @RequiredArgsConstructor
 public class CommandeService {
-<<<<<<< HEAD
+
     private final CommandeRepository commandeRepository;
     private final ProduitRepository produitRepository;
     private final ClientRepository clientRepository;
     private final LigneCommandeRepository  ligneCommandeRepository;
-=======
-     private final CommandeRepository commandeRepository;
-     private final ProduitRepository produitRepository;
-     private final ClientRepository clientRepository;
-     private final LigneCommandeRepository  ligneCommandeRepository;
->>>>>>> 5f52e88b125337d4976c5349580993c42922f0a2
+
+
 
     public Commande creerCommande(Long clientId, List<LigneCommandeRequest> lignes){
 
@@ -34,10 +30,7 @@ public class CommandeService {
         Commande commande = new Commande();
 
         for(LigneCommandeRequest ligneCommandeRequest : lignes){
-<<<<<<< HEAD
-=======
 
->>>>>>> 5f52e88b125337d4976c5349580993c42922f0a2
             //Vérifier que le produit existe
             Produit produit1 = produitRepository.findById(ligneCommandeRequest.idProduit()).orElseThrow(()->new RuntimeException("Produit introuvable"+ligneCommandeRequest.idProduit()));
 
@@ -61,7 +54,7 @@ public class CommandeService {
 
             //  Créer la commande avec statut EN_ATTENTE
             commande.setStatut(StatutCommande.EN_ATTENTE);
-<<<<<<< HEAD
+
         }
     }
 
@@ -121,29 +114,3 @@ public class CommandeService {
 
     }
 
-
-<<<<<<< HEAD
-    // Retourne booléen lorsque c'est vrai ou faux
-    public boolean verifierDisponibiliteStock(Produit produit, int quantiteDemandee){
-
-        return produit.getStockDisponible() >= quantiteDemandee;
-
-    }
-}
-=======
-    public Commande getCommande(Long id){}
-
-    public List<Commande> getCommandesParClient(Long clientId){}
-
-
-    public Commande validerCommande(Long commandeId){}
-
-    public Commande expedierCommande(Long commandeId){}
-
-    public Commande livrerCommande(Long commandeId){}
-
-    public double calculerTotalCommande(Long commandeId){}
-
-    public boolean verifierDisponibiliteStock(Produit produit, int quantiteDemandee){}
-}
->>>>>>> 5f52e88b125337d4976c5349580993c42922f0a2
